@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Report Pollution{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Report Pollution Issue</h1>
+<form class="form-container" action="/report" method="post">
+    <label for="description">Issue Description:</label><br>
+    <textarea id="description" name="description" rows="4" cols="50" required></textarea><br><br>
+
+    <label for="location">Location:</label><br>
+    <input type="text" id="location" name="location" required><br><br>
+
+    <label for="pollution-source">Source of Pollution:</label><br>
+    <select id="pollution-source" name="pollution_source" required>
+        <option value="industrial">Industrial</option>
+        <option value="traffic">Traffic</option>
+        <option value="vehicles">Vehicles</option>
+        <option value="construction">Construction</option>
+        <option value="other">Other</option>
+    </select><br><br>
+
+    <button class="btn-submit" type="submit">Submit Report</button>
+</form>
+{% endblock %}

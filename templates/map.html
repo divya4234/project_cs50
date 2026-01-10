@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block title %}CarbonLens · Map View{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Map View of Major <span>Emission Hotspots</span> in India</h1>
+        <p class="subtitle">
+            Interactive map showing air quality levels across major Indian cities. Click on markers to view detailed information.
+        </p>
+    </section>
+
+    <section class="card">
+        <div id="map"></div>
+        <div class="legend">
+            <h3>Air Quality Legend</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #27ae60;"></span>
+                    <span>Good (0-50)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #f39c12;"></span>
+                    <span>Moderate (51-100)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #e67e22;"></span>
+                    <span>Unhealthy for Sensitive Groups (101-150)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #e74c3c;"></span>
+                    <span>Unhealthy (151-200)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #8e44ad;"></span>
+                    <span>Very Unhealthy (201-300)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background-color: #c0392b;"></span>
+                    <span>Hazardous (301+)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaflet.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet.js JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // Initialize map centered on India
+        var map = L.map('map').setView([20.5937, 78.9629], 5);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Fetch city data and add markers
+        fetch('/api/map-data')
+            .then(response => response.json())
+            .then(cities => {
+                cities.forEach(city => {
+                    // Create custom icon with city color
+                    var customIcon = L.divIcon({
+                        className: 'custom-marker',
+                        html: `<div style="background-color: ${city.color}; width: 20px; height: 20px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+                        iconSize: [20, 20],
+                        iconAnchor: [10, 10]
+                    });
+
+                    // Create popup content
+                    var popupContent = `
+                        <div class="map-popup">
+                            <h3>${city.name}</h3>
+                            <p><strong>AQI:</strong> ${city.aqi} (${city.aqi_category})</p>
+                            <p><strong>PM2.5:</strong> ${city.pm25.toFixed(1)} µg/m³</p>
+                            <p><strong>NO₂:</strong> ${city.no2.toFixed(1)} ppb</p>
+                            <form action="/city" method="post" style="margin-top: 10px;">
+                                <input type="hidden" name="city_id" value="${city.id}">
+                                <button type="submit" style="padding: 5px 10px; background-color: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer;">View Details</button>
+                            </form>
+                        </div>
+                    `;
+
+                    // Add marker to map
+                    var marker = L.marker([city.latitude, city.longitude], {icon: customIcon})
+                        .addTo(map)
+                        .bindPopup(popupContent);
+                });
+            })
+            .catch(error => {
+                console.error('Error fetching map data:', error);
+            });
+    </script>
+{% endblock %}
+

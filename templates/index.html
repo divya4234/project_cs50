@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}CarbonLens · Home{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <h1>Track Urban Air Quality with <span>CarbonLens</span></h1>
+        <p class="subtitle">
+            Select an Indian city to view PM2.5, NO₂, and AQI, along with simple preventive measures.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Select a city</h2>
+        <form action="{{ url_for('city') }}" method="post" class="city-form">
+            <label for="city_id">City</label>
+            <select id="city_id" name="city_id" required>
+                <option value="" disabled selected>-- Choose a city --</option>
+                {% for city in cities %}
+                    <option value="{{ city.id }}">{{ city.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">View Air Quality</button>
+        </form>
+    </section>
+{% endblock %}
+
+

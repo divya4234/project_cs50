@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}CarbonLens · About{% endblock %}
+
+{% block content %}
+    <section class="card">
+        <h2>About CarbonLens</h2>
+        <p>
+            CarbonLens is a minimal CS50 final project that focuses on urban air quality in India.
+            The application stores air quality data for a small set of Indian cities in a SQLite
+            database and lets users explore PM2.5, NO₂, and AQI values through a simple web
+            interface.
+        </p>
+        <p>
+            The goal of the project is to make discussions about air pollution more concrete.
+            Instead of only hearing that “the air is bad”, CarbonLens lets learners see
+            approximate values for different pollutants and reflect on how they affect health
+            and daily life.
+        </p>
+        <p>
+            From a technical perspective, CarbonLens demonstrates a basic full‑stack web stack:
+            a Python Flask backend, a SQLite database accessed with <code>cs50.SQL</code>, and
+            HTML/CSS templates rendered with Jinja. The code is intentionally small and readable
+            so that new programmers can understand how the pieces fit together.
+        </p>
+        <p>
+            Air pollution is a major public health challenge in many Indian cities. By combining
+            data, simple visuals, and preventive tips, CarbonLens encourages students and
+            communities to think about environmental health, informed decision‑making, and why
+            clean air policies matter.
+        </p>
+    </section>
+{% endblock %}
+
+

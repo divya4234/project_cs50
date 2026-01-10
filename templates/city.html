@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+
+{% block title %}CarbonLens · {{ city.name }}{% endblock %}
+
+{% block content %}
+    <section class="card">
+        <h2>Air Quality in {{ city.name }}</h2>
+
+        <div class="metrics">
+            <div class="metric">
+                <h3>PM2.5</h3>
+                <p class="metric-value">{{ "%.1f"|format(city.pm25) }} µg/m³</p>
+            </div>
+            <div class="metric">
+                <h3>NO₂</h3>
+                <p class="metric-value">{{ "%.1f"|format(city.no2) }} ppb</p>
+            </div>
+            <div class="metric">
+                <h3>AQI</h3>
+                <p class="metric-value aqi-{{ aqi_info.category }}">{{ city.aqi }}</p>
+                <p class="metric-label">{{ aqi_info.name }}</p>
+            </div>
+        </div>
+
+        <p class="aqi-description">{{ aqi_info.description }}</p>
+
+        <section class="measures">
+            <h3>Basic preventive measures</h3>
+            <ul>
+                {% for tip in measures %}
+                    <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <a href="{{ url_for('index') }}" class="back-link">← Choose another city</a>
+    </section>
+{% endblock %}
+
+
